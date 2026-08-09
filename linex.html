@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخُفّ والجَوْرَب والمسح عليهما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EC;
+    --cream-2:#F1ECDD;
+    --ink:#2B2A26;
+    --ink-soft:#5A564C;
+    --teal:#2F6E6B;
+    --teal-dark:#1F4A48;
+    --olive:#8A9A5B;
+    --olive-dark:#6C7A42;
+    --terracotta:#C97B5B;
+    --terracotta-dark:#A85F42;
+    --plum:#8A6B82;
+    --plum-dark:#6E5268;
+    --line:#DCD4BF;
+    --radius:18px;
+    --shadow:0 6px 20px rgba(43,42,38,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.9;
+  }
+  h1,h2,h3,.display{
+    font-family:'Aref Ruqaa', serif;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.08), transparent 40%),
+      linear-gradient(135deg, var(--teal-dark), var(--teal) 60%, var(--olive-dark));
+    color:#FBF8EF;
+    padding:54px 20px 70px;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-40px; left:50%; transform:translateX(-50%);
+    width:120%; height:80px;
+    background:var(--cream);
+    border-radius:50%;
+  }
+  .eyebrow{
+    display:inline-block;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.3);
+    padding:6px 18px;
+    border-radius:999px;
+    font-size:14px;
+    letter-spacing:1px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:44px;
+    margin:0 0 10px;
+    font-weight:700;
+  }
+  .hero p.sub{
+    font-size:17px;
+    opacity:0.92;
+    margin:0;
+  }
+  .hero-icons{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:26px;
+  }
+  .hero-icons svg{width:56px;height:56px;}
+
+  /* ===== Nav ===== */
+  .tabbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,236,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabbar-inner{
+    max-width:980px;margin:0 auto;
+    display:flex; gap:6px; padding:10px 20px;
+    overflow-x:auto;
+  }
+  .tabbar a{
+    white-space:nowrap;
+    font-size:14px;
+    color:var(--teal-dark);
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:500;
+    transition:.2s;
+  }
+  .tabbar a:hover{background:var(--cream-2);}
+
+  /* ===== Sections ===== */
+  section{padding:50px 0;}
+  .section-head{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:26px;
+  }
+  .section-head .badge{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; flex-shrink:0;
+  }
+  .section-head h2{
+    font-size:26px; margin:0; color:var(--teal-dark);
+  }
+  .section-head p{margin:2px 0 0; color:var(--ink-soft); font-size:14px;}
+
+  /* definitions */
+  .def-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  }
+  .def-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .def-card svg{width:64px;height:64px;margin-bottom:10px;}
+  .def-photo{
+    width:120px;height:120px;object-fit:cover;
+    border-radius:16px;margin-bottom:12px;
+    box-shadow:var(--shadow);
+    border:3px solid #fff;
+    outline:1px solid var(--line);
+  }
+  .ticket-photo{
+    width:100%;max-width:220px;
+    border-radius:12px;margin-top:10px;
+    box-shadow:var(--shadow);
+    border:3px solid #fff;
+    outline:1px solid var(--line);
+    display:block;
+  }
+  .def-card h3{
+    color:var(--terracotta-dark);
+    font-size:22px; margin:6px 0 12px;
+  }
+  .def-card p{margin:0; color:var(--ink-soft); font-size:15px;}
+  .def-card.khuf h3{color:var(--olive-dark);}
+
+  .activity-box{
+    margin-top:22px;
+    background:var(--cream-2);
+    border:1.5px dashed var(--terracotta);
+    border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .activity-box .tag{
+    display:inline-block; background:var(--terracotta);
+    color:#fff; font-size:13px; padding:4px 12px; border-radius:999px;
+    margin-bottom:10px;
+  }
+  table.fill-table{
+    width:100%; border-collapse:collapse; margin-top:10px; background:#fff;
+    border-radius:12px; overflow:hidden;
+  }
+  table.fill-table th{
+    background:var(--teal); color:#fff; padding:10px; font-size:15px;
+  }
+  table.fill-table td{
+    padding:14px; text-align:center; border:1px solid var(--line);
+    min-height:40px;
+  }
+  table.fill-table td[contenteditable]{cursor:text;}
+  table.fill-table td[contenteditable]:focus{background:#FFFDF6; outline:2px solid var(--olive);}
+  td.placeholder::before{content:attr(data-ph); color:#B9B2A0; font-size:13px;}
+  td.placeholder:focus::before{content:"";}
+
+  /* hukm section */
+  .ruling-card{
+    background:linear-gradient(135deg,#fff, var(--cream-2));
+    border-inline-start:6px solid var(--teal);
+    border-radius:var(--radius);
+    padding:26px;
+    box-shadow:var(--shadow);
+  }
+  .ruling-card .verdict{
+    display:inline-block;
+    background:var(--teal);
+    color:#fff; padding:6px 16px; border-radius:999px;
+    font-weight:700; margin-bottom:12px; font-size:15px;
+  }
+  .hadith{
+    margin-top:14px; padding:16px 18px;
+    background:#fff; border-radius:12px;
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .hadith::before{
+    content:"«"; font-family:'Aref Ruqaa',serif; font-size:34px;
+    color:var(--olive); position:absolute; top:2px; right:10px; opacity:.5;
+  }
+  .hadith p{margin:0; padding-right:26px; color:var(--ink);}
+  .hadith .src{display:block; margin-top:8px; font-size:13px; color:var(--ink-soft); padding-right:26px;}
+
+  .ayah-box{
+    margin-top:18px;
+    background:var(--plum);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:22px;
+    text-align:center;
+  }
+  .ayah-box .ayah{
+    font-family:'Aref Ruqaa', serif;
+    font-size:24px;
+    line-height:2;
+  }
+  .group-task{
+    margin-top:16px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .group-task .tag{background:var(--plum);}
+  textarea.answer{
+    width:100%; min-height:70px; margin-top:10px;
+    border:1px solid var(--line); border-radius:10px; padding:10px;
+    font-family:inherit; font-size:14px; resize:vertical;
+  }
+
+  /* conditions - travel ticket theme */
+  .ticket-note{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:22px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .tickets{display:flex; flex-direction:column; gap:16px;}
+  .ticket{
+    display:flex;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .ticket .stub{
+    width:76px; flex-shrink:0;
+    background:var(--teal);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:800;
+    position:relative;
+  }
+  .ticket:nth-child(2) .stub{background:var(--olive-dark);}
+  .ticket:nth-child(3) .stub{background:var(--terracotta-dark);}
+  .ticket:nth-child(4) .stub{background:var(--plum-dark);}
+  .ticket:nth-child(5) .stub{background:var(--teal-dark);}
+  .ticket .stub::after{
+    content:"";
+    position:absolute; right:-8px; top:0; bottom:0; width:16px;
+    background-image:radial-gradient(circle, var(--cream) 5px, transparent 5.5px);
+    background-size:16px 20px;
+    background-repeat:repeat-y;
+  }
+  .ticket .body{padding:16px 20px; flex:1;}
+  .ticket .body h4{margin:0 0 6px; font-size:17px; color:var(--ink);}
+  .ticket .body p.hint{margin:0; color:var(--ink-soft); font-size:14px;}
+  .ticket .body .mini-input{
+    margin-top:10px; width:100%; border:1px dashed var(--line);
+    border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13px;
+  }
+  .ticket .images{
+    display:flex; gap:10px; margin-top:10px;
+  }
+  .mini-card{
+    flex:1; border-radius:10px; padding:10px; text-align:center; font-size:13px;
+  }
+  .mini-card.ok{background:#EAF2E5; border:1px solid var(--olive); color:var(--olive-dark);}
+  .mini-card.no{background:#F7E9E3; border:1px solid var(--terracotta); color:var(--terracotta-dark);}
+  .mini-card .mark{font-size:20px; display:block;}
+
+  .benefit-box{
+    margin-top:30px;
+    background:linear-gradient(120deg, var(--olive), var(--olive-dark));
+    color:#fff;
+    border-radius:var(--radius);
+    padding:24px 26px;
+    display:flex; gap:16px; align-items:flex-start;
+  }
+  .benefit-box svg{width:42px;height:42px;flex-shrink:0;}
+  .benefit-box h4{margin:0 0 6px; font-size:18px;}
+  .benefit-box p{margin:0; font-size:15px; opacity:.95;}
+
+  /* enrichment */
+  .video-wrap{
+    border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    border:6px solid #fff;
+  }
+  .video-wrap iframe{width:100%; aspect-ratio:16/9; display:block; border:0;}
+
+  /* activities */
+  .levels{display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;}
+  .level-btn{
+    border:1.5px solid var(--line); background:#fff; color:var(--ink);
+    padding:9px 18px; border-radius:999px; cursor:pointer; font-family:inherit;
+    font-size:14px; font-weight:500; transition:.2s;
+  }
+  .level-btn.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .level-panel{display:none;}
+  .level-panel.active{display:block; animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .act-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:20px; margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .act-card h4{margin:0 0 8px; color:var(--teal-dark); font-size:17px;}
+  .act-card .diff-tag{
+    font-size:12px; padding:3px 10px; border-radius:999px; margin-inline-start:8px;
+  }
+  .diff-easy{background:#EAF2E5; color:var(--olive-dark);}
+  .diff-mid{background:#FBEFE3; color:var(--terracotta-dark);}
+  .diff-hard{background:#F1E7EF; color:var(--plum-dark);}
+
+  .match-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+  .match-item{
+    background:var(--cream-2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 14px; font-size:14px; cursor:pointer; text-align:center;
+    transition:.15s;
+  }
+  .match-item.selected{background:var(--teal); color:#fff; border-color:var(--teal);}
+  .match-item.correct{background:var(--olive); color:#fff; border-color:var(--olive);}
+  .match-item.wrong{background:var(--terracotta); color:#fff; border-color:var(--terracotta);}
+
+  /* bloom pyramid */
+  .bloom-pyramid{
+    display:flex; flex-direction:column-reverse; gap:4px;
+    margin-bottom:22px; max-width:520px;
+  }
+  .bloom-step{
+    background:var(--bc);
+    color:#fff;
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    opacity:.55;
+    transition:.2s;
+  }
+  .bloom-step:nth-child(1){width:100%;}
+  .bloom-step:nth-child(2){width:85%; margin:0 auto;}
+  .bloom-step:nth-child(3){width:70%; margin:0 auto;}
+  .bloom-step:nth-child(4){width:55%; margin:0 auto;}
+  .bloom-step:nth-child(5){width:40%; margin:0 auto;}
+  .bloom-step:nth-child(6){width:25%; margin:0 auto;}
+  .bloom-step.active{opacity:1; box-shadow:var(--shadow); transform:scale(1.03);}
+
+  .rubric-box{
+    margin-top:14px; background:var(--cream-2);
+    border:1px solid var(--line); border-radius:12px;
+    padding:14px 18px;
+  }
+  .rubric-toggle{
+    background:none; border:none; color:var(--teal-dark);
+    font-family:inherit; font-size:14px; font-weight:700;
+    cursor:pointer; padding:0;
+  }
+  .rubric-content{display:none; margin-top:10px;}
+  .rubric-content.show{display:block;}
+  .rubric-content p{margin:6px 0; font-size:14px; color:var(--ink-soft);}
+
+  /* assessment */
+  .quiz-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .quiz-card p.q{font-weight:700; margin:0 0 12px; font-size:16px;}
+  .opt{
+    display:flex; align-items:center; gap:10px;
+    background:var(--cream-2); border:1px solid var(--line);
+    border-radius:10px; padding:10px 14px; margin-bottom:8px;
+    cursor:pointer; font-size:14px;
+  }
+  .opt input{accent-color:var(--teal);}
+  .opt.correct{background:#EAF2E5; border-color:var(--olive);}
+  .opt.incorrect{background:#F7E9E3; border-color:var(--terracotta);}
+  .feedback{
+    margin-top:10px; font-size:13px; padding:8px 12px; border-radius:8px; display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:#EAF2E5; color:var(--olive-dark);}
+  .feedback.bad{background:#F7E9E3; color:var(--terracotta-dark);}
+
+  .check-btn, .reset-btn{
+    background:var(--teal); color:#fff; border:none; padding:12px 26px;
+    border-radius:999px; font-family:inherit; font-size:15px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow);
+  }
+  .reset-btn{background:transparent; color:var(--teal-dark); border:1.5px solid var(--teal); box-shadow:none;}
+  .score-panel{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--teal-dark); color:#fff; border-radius:14px;
+    padding:18px 22px; margin-top:18px; flex-wrap:wrap; gap:12px;
+  }
+  .score-panel .num{font-size:28px; font-weight:800;}
+
+  footer{
+    text-align:center; padding:30px 20px 50px; color:var(--ink-soft); font-size:13px;
+  }
+
+  @media (max-width:680px){
+    .hero h1{font-size:32px;}
+    .def-grid{grid-template-columns:1fr;}
+    .match-grid{grid-template-columns:1fr;}
+    .ticket{flex-direction:column;}
+    .ticket .stub{width:100%; height:44px;}
+    .ticket .stub::after{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">الوحدة الثالثة · الدرس التاسع · مادة الفقه</div>
+  <h1>الخُفّ والجَوْرَب</h1>
+  <p class="sub">وحُكم المسح عليهما — الصف الرابع الابتدائي</p>
+  <div class="hero-icons">
+    <svg viewBox="0 0 64 64" fill="none"><path d="M14 44c0-14 6-24 6-24h12s2 8 8 12c6 4 12 2 14 6s-2 6-8 6H18c-4 0-4-0-4 0Z" stroke="#FBF8EF" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 64 64" fill="none"><path d="M24 8h16v20c0 4 4 6 4 12 0 8-6 12-12 12s-12-4-12-12c0-6 4-8 4-12V8Z" stroke="#FBF8EF" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 16h16" stroke="#FBF8EF" stroke-width="2"/></svg>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <a href="#def">التعريف</a>
+    <a href="#hukm">الحكم والدليل</a>
+    <a href="#hikma">الحكمة</a>
+    <a href="#shorot">الشروط</a>
+    <a href="#ithra">الإثراء</a>
+    <a href="#anshita">الأنشطة</a>
+    <a href="#taqweem">التقويم</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- تعريف -->
+  <section id="def">
+    <div class="section-head">
+      <div class="badge" style="background:var(--teal)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19l6-14h4l6 14M8 13h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div><h2>تعريف الخُفّ والجَوْرَب</h2><p>لكل منهما وصفٌ يميّزه</p></div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card khuf">
+        <img src="data:image/jpeg;base64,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" alt="الخُفّ" class="def-photo">
+        <h3>الخُفّ</h3>
+        <p>ما يُلبَسُ على الرِّجل مِن الجِلد ونحوِه.</p>
+      </div>
+      <div class="def-card">
+        <img src="data:image/jpeg;base64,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" alt="الجَوْرَب" class="def-photo">
+        <h3>الجَوْرَب</h3>
+        <p>ما يُلبَسُ على الرِّجل مِن الصُّوف والقُطن ونحوهما.</p>
+      </div>
+    </div>
+
+    <div class="activity-box">
+      <span class="tag">نشاط فردي</span>
+      <p>أذكرُ اسمًا آخرَ لكلٍّ مِن الخُفِّ والجَوْرَب، وأدوِّنه في هذا الجدول:</p>
+      <table class="fill-table">
+        <thead><tr><th>الجَوْرَب</th><th>الخُفّ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true" class="placeholder" data-ph="اكتب هنا..."></td>
+            <td contenteditable="true" class="placeholder" data-ph="اكتب هنا..."></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- الحكم -->
+  <section id="hukm">
+    <div class="section-head">
+      <div class="badge" style="background:var(--terracotta-dark)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8l-3 6a4 4 0 0 0 8 0l-3-6M19 8l-3 6a4 4 0 0 0 8 0l-3-6M3 8h6M15 8h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div><h2>حُكمُ المسح على الخُفّ والجَوْرَب</h2><p>الدليل مِن السنّة النبويّة</p></div>
+    </div>
+
+    <div class="ruling-card">
+      <span class="verdict">يجوزُ المسحُ على الخُفَّين والجَوْرَبَين</span>
+      <div class="hadith">
+        <p>عن بلالٍ رضي الله عنه: أنَّ النبيَّ ﷺ مَسَحَ على الخُفَّين.</p>
+        <span class="src">رواه مسلم</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- الحكمة -->
+  <section id="hikma">
+    <div class="section-head">
+      <div class="badge" style="background:var(--plum-dark)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2ZM9 21h6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><h2>الحكمة مِن مشروعيّة المسح على الخُفَّين</h2><p>تدبُّرٌ في آيةٍ كريمة</p></div>
+    </div>
+
+    <div class="ayah-box">
+      <p class="ayah">﴿ يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ ﴾</p>
+    </div>
+
+    <div class="group-task">
+      <span class="tag">نشاط جماعي</span>
+      <p>مِن خلال هذه الآية، أُشارِكُ مجموعتي في استنتاج الحكمة مِن مشروعيّة المسح على الخُفَّين:</p>
+      <textarea class="answer" placeholder="نكتب استنتاج المجموعة هنا..."></textarea>
+    </div>
+  </section>
+
+  <!-- الشروط -->
+  <section id="shorot">
+    <div class="section-head">
+      <div class="badge" style="background:var(--teal-dark)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><h2>شروطُ المسح على الخُفّ والجَوْرَب</h2><p>خمسة شروط، كخمس محطّات في رحلة</p></div>
+    </div>
+
+    <div class="ticket-note">
+      💡 سُمِّيت شروط المسح هنا بـ"بطاقات السفر"، لأنّ دليلَ الشرط الأول جاءنا مِن حديثٍ وقع في سَفَرٍ للنبيّ ﷺ.
+    </div>
+
+    <div class="tickets">
+      <div class="ticket">
+        <div class="stub">١</div>
+        <div class="body">
+          <h4>أن يكونَ لُبسُهما بعد كمالِ الطَّهارة</h4>
+          <div class="hadith" style="margin-top:8px;">
+            <p>عن المُغيرة بن شُعبة رضي الله عنه قال: كنتُ مع النبيِّ ﷺ في سفرٍ، فأهويتُ لأنزعَ خُفَّيه، فقال: «دَعْهُما فإنِّي أدخلتُهما طاهرتين»، فمسَح عليهما.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="stub">٢</div>
+        <div class="body">
+          <h4>أن يكونَ الخُفُّ أو الجَوْرَبُ ساتِرَين للرِّجلين مع الكَعبين</h4>
+          <img src="data:image/jpeg;base64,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" alt="الجورب يُلبَس ساترًا حتى الكعبين" class="ticket-photo">
+          <div class="images">
+            <div class="mini-card ok"><span class="mark">✓</span>يجب أن يكون الجَوْرَب ساترًا للقدم</div>
+            <div class="mini-card no"><span class="mark">✗</span>لا يصحّ المسح إذا لم يستر القدم</div>
+          </div>
+          <input class="mini-input" placeholder="أذكرُ مثالًا لخُفٍّ أو جَوْربٍ لا يتحقّق فيه هذا الشرط...">
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="stub">٣</div>
+        <div class="body">
+          <h4>أن يكونَ الخُفُّ أو الجَوْرَبُ طاهِرَين</h4>
+          <input class="mini-input" placeholder="أذكرُ مثالًا لخُفٍّ أو جَوْربٍ لا يتحقّق فيه هذا الشرط...">
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="stub">٤</div>
+        <div class="body">
+          <h4>أن يكونَ المسحُ في الوُضوء</h4>
+          <p class="hint">لا يُمسَح عليهما إلا ضمن أفعال الوضوء.</p>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="stub">٥</div>
+        <div class="body">
+          <h4>أن يكونَ في المُدّةِ المُحدَّدة</h4>
+          <p class="hint">للمسح مدّةٌ معلومةٌ لا يجوز تجاوزها.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefit-box">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-9C1 8 3 4 7 4c2 0 4 1.5 5 3 1-1.5 3-3 5-3 4 0 6 4 4.5 8-2.5 4.65-9.5 9-9.5 9Z" stroke="#fff" stroke-width="2"/></svg>
+      <div>
+        <h4>فائدةٌ أحرصُ عليها</h4>
+        <p>أحرصُ على نظافةِ حذائي وجواربي، وأتأكَّدُ مِن خُلوِّها مِن النجاسة والروائح الكريهة؛ لئلا أُوذِيَ بها مَن حَولي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- الإثراء -->
+  <section id="ithra">
+    <div class="section-head">
+      <div class="badge" style="background:var(--olive-dark)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4l14 8-14 8V4Z" fill="#fff"/></svg>
+      </div>
+      <div><h2>إثراء الدرس</h2><p>فيديو تعليميّ مكمِّل لموضوع الدرس</p></div>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/vjsRclcSOvQ" title="إثراء درس الخف والجورب" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- الأنشطة -->
+  <section id="anshita">
+    <div class="section-head">
+      <div class="badge" style="background:var(--terracotta)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z M8 9h8M8 13h8M8 17h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div><h2>أنشطة الدرس</h2><p>أنشطة بثلاثة مستويات تُراعي الفروق الفردية بين الطلاب</p></div>
+    </div>
+
+    <div class="levels" id="actLevels">
+      <button class="level-btn active" data-lvl="a1">🌱 المستوى الأول</button>
+      <button class="level-btn" data-lvl="a2">🌿 المستوى الثاني</button>
+      <button class="level-btn" data-lvl="a3">🌳 المستوى الثالث</button>
+    </div>
+
+    <div class="level-panel active" id="a1">
+      <div class="act-card">
+        <h4>وصِّل بالخط<span class="diff-tag diff-easy">تمهيدي</span></h4>
+        <p>اضغط على "الخُفّ" ثم على تعريفه الصحيح، وكذلك "الجَوْرَب".</p>
+        <div class="match-grid" id="matchGrid">
+          <div class="match-item" data-pair="khuf">الخُفّ</div>
+          <div class="match-item" data-pair="jorab">الجَوْرَب</div>
+          <div class="match-item" data-pair="jorab">ما يُلبَس مِن الصوف والقطن</div>
+          <div class="match-item" data-pair="khuf">ما يُلبَس مِن الجلد</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="level-panel" id="a2">
+      <div class="act-card">
+        <h4>أكمل الفراغ<span class="diff-tag diff-mid">متوسط</span></h4>
+        <p>الدليل على جواز المسح على الخُفَّين حديث الصحابيّ: <input class="mini-input" style="width:140px;display:inline-block;" placeholder="اكتب الاسم"> رضي الله عنه.</p>
+      </div>
+      <div class="act-card">
+        <h4>رتّب الشروط<span class="diff-tag diff-mid">متوسط</span></h4>
+        <p>اكتب أرقام الشروط الخمسة بالترتيب كما وردت في الدرس:</p>
+        <input class="mini-input" placeholder="مثال: 1 - 2 - 3 - 4 - 5">
+      </div>
+    </div>
+
+    <div class="level-panel" id="a3">
+      <div class="act-card">
+        <h4>تحليل موقف<span class="diff-tag diff-hard">إثرائي</span></h4>
+        <p>لبِس أحمد جوربًا لا يستر الكعبين، ثم توضّأ ومسح عليه. هل يصحّ مسحه؟ ولماذا؟ اربط إجابتك بأحد الشروط الخمسة.</p>
+        <textarea class="answer" placeholder="اكتب إجابتك هنا..."></textarea>
+      </div>
+      <div class="act-card">
+        <h4>استنتاج<span class="diff-tag diff-hard">إثرائي</span></h4>
+        <p>بيّن بأسلوبك كيف تُظهِر مشروعيّةُ المسح على الخُفّين يُسرَ الشريعة الإسلاميّة، مستدلًّا بالآية التي درسناها.</p>
+        <textarea class="answer" placeholder="اكتب إجابتك هنا..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- التقويم -->
+  <section id="taqweem">
+    <div class="section-head">
+      <div class="badge" style="background:var(--plum)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><h2>التقويم الختاميّ</h2><p>أسئلةٌ تتدرّج عبر مستويات هرم بلوم المعرفيّ الستّة، مِن التذكّر إلى الإبداع</p></div>
+    </div>
+
+    <div class="bloom-pyramid" id="bloomPyramid">
+      <div class="bloom-step" data-lvl="q1" style="--bc:var(--olive)">١ · تذكّر</div>
+      <div class="bloom-step" data-lvl="q2" style="--bc:#7C9A5B">٢ · فهم</div>
+      <div class="bloom-step" data-lvl="q3" style="--bc:var(--teal)">٣ · تطبيق</div>
+      <div class="bloom-step" data-lvl="q4" style="--bc:#3C7A8A">٤ · تحليل</div>
+      <div class="bloom-step" data-lvl="q5" style="--bc:var(--terracotta)">٥ · تقويم</div>
+      <div class="bloom-step" data-lvl="q6" style="--bc:var(--plum)">٦ · إبداع</div>
+    </div>
+
+    <div class="levels" id="quizLevels">
+      <button class="level-btn active" data-lvl="q1">🧠 التذكّر</button>
+      <button class="level-btn" data-lvl="q2">💡 الفهم</button>
+      <button class="level-btn" data-lvl="q3">🛠️ التطبيق</button>
+      <button class="level-btn" data-lvl="q4">🔍 التحليل</button>
+      <button class="level-btn" data-lvl="q5">⚖️ التقويم</button>
+      <button class="level-btn" data-lvl="q6">✨ الإبداع</button>
+    </div>
+
+    <form id="quizForm">
+      <!-- 1) التذكّر: استرجاع معلومة مباشرة -->
+      <div class="level-panel active" id="q1" data-type="closed">
+        <div class="quiz-card" data-answer="a">
+          <p class="q">١) الجَوْرَب يُلبَس مِن:</p>
+          <label class="opt"><input type="radio" name="q1a" value="a">الصوف والقطن ونحوهما</label>
+          <label class="opt"><input type="radio" name="q1a" value="b">الجلد ونحوه</label>
+          <label class="opt"><input type="radio" name="q1a" value="c">الخشب</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="quiz-card" data-answer="b">
+          <p class="q">٢) الصحابيّ الذي روى حديث مسح النبيّ ﷺ على الخُفَّين هو:</p>
+          <label class="opt"><input type="radio" name="q1b" value="a">أبو هريرة</label>
+          <label class="opt"><input type="radio" name="q1b" value="b">بلال</label>
+          <label class="opt"><input type="radio" name="q1b" value="c">عثمان بن عفان</label>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- 2) الفهم: تفسير المعنى بأسلوب آخر -->
+      <div class="level-panel" id="q2" data-type="closed">
+        <div class="quiz-card" data-answer="b">
+          <p class="q">١) حُكمُ المسح على الخُفَّين والجَوْرَبين هو:</p>
+          <label class="opt"><input type="radio" name="q2a" value="a">حرام</label>
+          <label class="opt"><input type="radio" name="q2a" value="b">جائز</label>
+          <label class="opt"><input type="radio" name="q2a" value="c">مكروه</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="quiz-card" data-answer="c">
+          <p class="q">٢) قول النبيّ ﷺ للمُغيرة: «دَعْهُما فإنِّي أدخلتُهما طاهرتين» يعني بلغتنا اليوم:</p>
+          <label class="opt"><input type="radio" name="q2b" value="a">اترك خُفَّيّ لأنّي أريدُ الراحة</label>
+          <label class="opt"><input type="radio" name="q2b" value="b">لا تخلعهما لأنّهما غاليا الثمن</label>
+          <label class="opt"><input type="radio" name="q2b" value="c">لا داعي لخلعهما، فقد لبستُهما وأنا على طهارةٍ كاملة</label>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- 3) التطبيق: توظيف القاعدة في موقف مباشر -->
+      <div class="level-panel" id="q3" data-type="closed">
+        <div class="quiz-card" data-answer="a">
+          <p class="q">١) توضّأ سالمٌ وضوءًا كاملًا، ثمّ لبِس خُفَّيه، فهل يجوز له لاحقًا أن يمسح عليهما عند تجديد الوضوء؟</p>
+          <label class="opt"><input type="radio" name="q3a" value="a">نعم، لأنّه لبِسهما بعد كمال الطهارة</label>
+          <label class="opt"><input type="radio" name="q3a" value="b">لا، لأنّ الخُفّ لا يُمسح عليه أبدًا</label>
+          <label class="opt"><input type="radio" name="q3a" value="c">نعم، حتى لو لبِسهما قبل الوضوء</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="quiz-card" data-answer="a">
+          <p class="q">٢) لا يصحّ المسح على الجَوْرَب في هذه الحالة:</p>
+          <label class="opt"><input type="radio" name="q3b" value="a">إذا لم يستر الكعبين</label>
+          <label class="opt"><input type="radio" name="q3b" value="b">إذا كان أبيض اللون</label>
+          <label class="opt"><input type="radio" name="q3b" value="c">إذا لُبِس في الصباح</label>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- 4) التحليل: تفكيك الموقف ومعرفة الشرط المخالَف -->
+      <div class="level-panel" id="q4" data-type="closed">
+        <div class="quiz-card" data-answer="b">
+          <p class="q">١) لبِس خالد خُفًّا نجِسًا وتوضّأ ثم مسح عليه، ما الحكم؟</p>
+          <label class="opt"><input type="radio" name="q4a" value="a">مسحُه صحيح لأنّه في وقتِ الوُضوء</label>
+          <label class="opt"><input type="radio" name="q4a" value="b">مسحُه غير صحيح لعدم تحقّق شرط الطهارة</label>
+          <label class="opt"><input type="radio" name="q4a" value="c">مسحُه صحيح إن كان مسافرًا</label>
+          <div class="feedback"></div>
+        </div>
+        <div class="quiz-card" data-answer="c">
+          <p class="q">٢) قارِنْ بين موقفَين: (سعد) مسح على جوربٍ نظيفٍ ساترٍ للكعبين في وقت المسح المحدَّد، و(فهد) مسح على جوربٍ لا يستر كعبيه. الفرقُ بينهما يعود إلى:</p>
+          <label class="opt"><input type="radio" name="q4b" value="a">لون الجورب</label>
+          <label class="opt"><input type="radio" name="q4b" value="b">وقت المسح فقط</label>
+          <label class="opt"><input type="radio" name="q4b" value="c">تحقّق شرط السَّتر عند سعد وعدم تحقّقه عند فهد</label>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- 5) التقويم: إصدار حكمٍ مُبرَّر (يُقيَّم ذاتيًا) -->
+      <div class="level-panel" id="q5" data-type="open">
+        <div class="act-card">
+          <h4>أُصدرُ حُكمًا وأُبرِّرُه</h4>
+          <p>يقول زميلُك: "ما دُمتُ في المدرسة صباحًا، فلا داعي أن أتأكَّد من طهارة جَوْربي عند المسح عليه". ما رأيُك في كلامه؟ اكتبْ حُكمَك، واذكرْ الشرطَ الذي استندتَ إليه.</p>
+          <textarea class="answer" placeholder="اكتب رأيك وتبريرك هنا..."></textarea>
+        </div>
+        <div class="rubric-box">
+          <button type="button" class="rubric-toggle">إظهار معايير الإجابة الجيّدة ▾</button>
+          <div class="rubric-content">
+            <p>✓ حكمتَ على كلامِ زميلك بأنّه غير صحيح.</p>
+            <p>✓ ذكرتَ أنّ مِن شروط المسح أن يكونَ الخُفّ أو الجَوْرَب طاهِرَين.</p>
+            <p>✓ وضّحتَ أنّ إهمالَ التأكّدِ من الطهارة يُخِلُّ بصحّة المسح.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6) الإبداع: إنتاج شيء جديد -->
+      <div class="level-panel" id="q6" data-type="open">
+        <div class="act-card">
+          <h4>أُبدِعُ رسالةً تذكيريّة</h4>
+          <p>صمِّم بكلماتك الخاصّة رسالةً قصيرةً أو شعارًا سهلَ الحفظ، يُذكِّر زملاءَك بشروط المسح على الخُفّ والجَوْرَب الخمسة، بأسلوبٍ جذّابٍ ومبتكَر.</p>
+          <textarea class="answer" placeholder="اكتب رسالتك أو شعارك الإبداعي هنا..."></textarea>
+        </div>
+        <div class="rubric-box">
+          <button type="button" class="rubric-toggle">إظهار معايير الإجابة الجيّدة ▾</button>
+          <div class="rubric-content">
+            <p>✓ تضمّنت رسالتُك إشارةً واضحةً للشروط الخمسة أو أبرزها.</p>
+            <p>✓ الأسلوبُ مبتكَرٌ وسهلُ الحفظ (سجع، أو عبارة قصيرة، أو رمز).</p>
+            <p>✓ خاليةٌ مِن الأخطاء الشرعيّة أو اللغويّة.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="quiz-controls" style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+      <button class="check-btn" id="checkBtn">تصحيح الإجابات</button>
+      <button class="reset-btn" id="resetBtn" type="button">إعادة المحاولة</button>
+    </div>
+
+    <div class="score-panel" id="scorePanel" style="display:none;">
+      <div>نتيجتُك في هذا المستوى</div>
+      <div class="num" id="scoreNum">0 / 0</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>مختبر التعليم · محتوى تعليميّ رقميّ · الصف الرابع الابتدائي</footer>
+
+<script>
+  // level switching (activities + quiz) — generic tab handler
+  function setupTabs(barId, panelIds){
+    const bar = document.getElementById(barId);
+    bar.querySelectorAll('.level-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        bar.querySelectorAll('.level-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        panelIds.forEach(id=>{
+          document.getElementById(id).classList.toggle('active', id===btn.dataset.lvl);
+        });
+        document.getElementById('scorePanel').style.display='none';
+      });
+    });
+  }
+  setupTabs('actLevels', ['a1','a2','a3']);
+  setupTabs('quizLevels', ['q1','q2','q3','q4','q5','q6']);
+
+  // sync bloom pyramid with tabs, and toggle controls for open (self-assessed) panels
+  const quizLevelIds = ['q1','q2','q3','q4','q5','q6'];
+  function syncBloomAndControls(activeId){
+    document.querySelectorAll('#bloomPyramid .bloom-step').forEach(step=>{
+      step.classList.toggle('active', step.dataset.lvl === activeId);
+    });
+    const panel = document.getElementById(activeId);
+    const isOpen = panel.dataset.type === 'open';
+    document.querySelector('.quiz-controls').style.display = isOpen ? 'none' : 'flex';
+    document.getElementById('scorePanel').style.display = 'none';
+  }
+  document.querySelectorAll('#quizLevels .level-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> syncBloomAndControls(btn.dataset.lvl));
+  });
+  document.querySelectorAll('#bloomPyramid .bloom-step').forEach(step=>{
+    step.addEventListener('click', ()=>{
+      document.querySelector(`#quizLevels .level-btn[data-lvl="${step.dataset.lvl}"]`).click();
+    });
+  });
+  syncBloomAndControls('q1');
+
+  // rubric toggle buttons for open-ended (evaluate / create) levels
+  document.querySelectorAll('.rubric-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const content = btn.nextElementSibling;
+      const showing = content.classList.toggle('show');
+      btn.textContent = showing ? 'إخفاء معايير الإجابة الجيّدة ▴' : 'إظهار معايير الإجابة الجيّدة ▾';
+    });
+  });
+
+  // matching activity
+  let matchSel = null;
+  document.querySelectorAll('.match-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      if(item.classList.contains('correct')) return;
+      if(!matchSel){
+        matchSel = item;
+        item.classList.add('selected');
+      } else if(matchSel === item){
+        matchSel.classList.remove('selected');
+        matchSel = null;
+      } else {
+        if(matchSel.dataset.pair === item.dataset.pair){
+          matchSel.classList.add('correct');
+          item.classList.add('correct');
+          matchSel.classList.remove('selected');
+        } else {
+          matchSel.classList.add('wrong');
+          item.classList.add('wrong');
+          setTimeout(()=>{
+            matchSel.classList.remove('wrong','selected');
+            item.classList.remove('wrong');
+          }, 700);
+        }
+        matchSel = null;
+      }
+    });
+  });
+
+  // quiz check
+  document.getElementById('checkBtn').addEventListener('click', ()=>{
+    const activePanel = document.querySelector('#quizForm .level-panel.active');
+    const cards = activePanel.querySelectorAll('.quiz-card');
+    let correct = 0;
+    cards.forEach(card=>{
+      const ans = card.dataset.answer;
+      const radios = card.querySelectorAll('input[type=radio]');
+      const chosen = card.querySelector('input[type=radio]:checked');
+      const fb = card.querySelector('.feedback');
+      radios.forEach(r=>{
+        const label = r.closest('.opt');
+        label.classList.remove('correct','incorrect');
+        if(r.value===ans) label.classList.add('correct');
+      });
+      if(chosen){
+        if(chosen.value===ans){
+          correct++;
+          fb.textContent = 'إجابة صحيحة! أحسنت 👏';
+          fb.className='feedback show ok';
+        } else {
+          chosen.closest('.opt').classList.add('incorrect');
+          fb.textContent = 'إجابة غير صحيحة، لاحظ الإجابة الصحيحة المظلَّلة.';
+          fb.className='feedback show bad';
+        }
+      } else {
+        fb.textContent = 'لم تتم الإجابة عن هذا السؤال.';
+        fb.className='feedback show bad';
+      }
+    });
+    document.getElementById('scoreNum').textContent = correct + ' / ' + cards.length;
+    document.getElementById('scorePanel').style.display='flex';
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    document.querySelectorAll('#quizForm input[type=radio]').forEach(r=>r.checked=false);
+    document.querySelectorAll('#quizForm .opt').forEach(o=>o.classList.remove('correct','incorrect'));
+    document.querySelectorAll('#quizForm .feedback').forEach(f=>f.className='feedback');
+    document.getElementById('scorePanel').style.display='none';
+  });
+</script>
+</body>
+</html>
